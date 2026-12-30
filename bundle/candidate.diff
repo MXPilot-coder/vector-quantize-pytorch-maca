@@ -1,0 +1,95 @@
+--- a/vector_quantize_pytorch/vector_quantize_pytorch.py
++++ b/vector_quantize_pytorch/vector_quantize_pytorch.py
+@@ -13,10 +13,22 @@
+ from torch.optim import Optimizer
+ from torch.amp import autocast
+ 
+-import einx
++try:
++    import einx
++except ModuleNotFoundError as exc:
++    if exc.name != 'einx':
++        raise
++    einx = None
++
+ from einops import rearrange, repeat, reduce, pack, unpack
+ 
+-from loguru import logger
++try:
++    from loguru import logger
++except ModuleNotFoundError as exc:
++    if exc.name != 'loguru':
++        raise
++    import logging
++    logger = logging.getLogger(__name__)
+ 
+ def exists(val):
+     return val is not None
+@@ -1447,16 +1459,14 @@
+             if is_topk:
+                 masked_out_value = repeat(masked_out_value, '... d -> ... k d', k = topk)
+ 
+-            quantize = einx.where(
+-                'b n, b n ... d, b n ... d -> b n ... d',
+-                mask,
++            quantize = torch.where(
++                append_dims_to(mask, quantize.ndim),
+                 quantize,
+                 masked_out_value
+             )
+ 
+-            embed_ind = einx.where(
+-                'b n, b n ..., -> b n ...',
+-                mask,
++            embed_ind = torch.where(
++                append_dims_to(mask, embed_ind.ndim),
+                 embed_ind,
+                 -1
+             )
+--- a/vector_quantize_pytorch/residual_vq.py
++++ b/vector_quantize_pytorch/residual_vq.py
+@@ -15,9 +15,6 @@
+ from vector_quantize_pytorch.vector_quantize_pytorch import directional_reparam
+ 
+ from einops import rearrange, repeat, reduce, pack, unpack
+-
+-import einx
+-from einx import get_at
+ 
+ # helper functions
+ 
+@@ -347,9 +344,13 @@
+ 
+         if not self.implicit_neural_codebook and self.uniform_codebook_size:
+ 
+-            all_codes = get_at('q [c] d, b n q -> q b n d', self.codebooks, indices)
++            books = self.codebooks
++            levels = torch.arange(books.shape[0], device = books.device)[:, None, None]
++            level_indices = indices.permute(2, 0, 1)
++            all_codes = books[levels, level_indices]
+ 
+         else:
++            from einx import get_at
+             # else if using implicit neural codebook, or non uniform codebook sizes, codes will need to be derived layer by layer
+ 
+             code_transform_mlps = (None, *self.mlps)
+@@ -451,6 +452,7 @@
+         # maybe prepare beam search
+ 
+         if is_beam_search:
++            import einx
+             prec_dims = x.shape[:-1]
+ 
+             search_scores = torch.zeros((*prec_dims, 1), device = device, dtype = x.dtype)
+@@ -623,9 +625,8 @@
+             if self.return_zeros_for_masked_padding:
+                 masked_out_value = torch.zeros_like(quantized_out)
+ 
+-            quantized_out = einx.where(
+-                'b n, b n d, b n d -> b n d',
+-                mask,
++            quantized_out = torch.where(
++                mask.unsqueeze(-1),
+                 quantized_out,
+                 masked_out_value
+             )

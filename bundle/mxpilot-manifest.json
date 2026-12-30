@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "run_id": "c550-vector-quantize-pytorch-20261228",
+  "source": {
+    "repository_url": "https://github.com/lucidrains/vector-quantize-pytorch",
+    "commit": "649c7a79962a217d32d8f9ba85bfa23fbe114036",
+    "license": "MIT"
+  },
+  "evidence": {
+    "execution": "local_on_c550",
+    "status": "measured",
+    "outcome": "bounded_local_pass",
+    "review": "paired-local",
+    "formal_e2": false,
+    "performance_claim": false
+  },
+  "files": [
+    {
+      "path": "candidate.diff",
+      "kind": "source_diff",
+      "sha256": "cb2785d9b545f3e3889e36ebcdbc5cb7fa31334e159e3daa71e31e5ec9186fe4",
+      "size_bytes": 2981
+    },
+    {
+      "path": "environment.json",
+      "kind": "environment",
+      "sha256": "8549bf95557c5e694639845fb7c1caf369b918f694ac7ad6a31d72a37725af5f",
+      "size_bytes": 595
+    },
+    {
+      "path": "evaluate.py",
+      "kind": "source_code",
+      "sha256": "3ea1c0fc782939639c1fe82814b3be5a7ad4ceca48ead8fbb0ee96954d1b3c65",
+      "size_bytes": 7558
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "documentation",
+      "sha256": "e19ac8d9030505c65b9a10ae70ce6edbd9e6cfdc2e15aee88debc6ec83ffa6ba",
+      "size_bytes": 2002
+    },
+    {
+      "path": "EVALUATION.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "0141cf60cb466cf5138f7afb05f6b4921cac30915ed2d1b8579e1012f46d7c53",
+      "size_bytes": 1970
+    },
+    {
+      "path": "LICENSE",
+      "kind": "license",
+      "sha256": "02cf6ed7df17f94fafa61e67a089ee51faac006db35ffa173c70e6763c253cf6",
+      "size_bytes": 1066
+    },
+    {
+      "path": "README.md",
+      "kind": "documentation",
+      "sha256": "4cb26c4809846caa47ad8bc4d9e79c6c6d808c1d33dc311288c0e3c746401cef",
+      "size_bytes": 2779
+    },
+    {
+      "path": "README.zh-CN.md",
+      "kind": "documentation",
+      "sha256": "f672edad1301096a8e588d2622d417c8c2330aa069f66d1c698539792e864054",
+      "size_bytes": 2730
+    },
+    {
+      "path": "records/patched.json",
+      "kind": "correctness_report",
+      "sha256": "193839254fab41eeaca1b38d3439d8d516e59994050ae0a8539aaeab6d754c5b",
+      "size_bytes": 2041
+    },
+    {
+      "path": "records/stock.json",
+      "kind": "correctness_report",
+      "sha256": "463c105a7641ea00d22b35f514d72fa43f1d681adf36d7432b92759509cdfcdd",
+      "size_bytes": 421
+    },
+    {
+      "path": "requirements.txt",
+      "kind": "environment",
+      "sha256": "4178602ea0ecba8bad546820fa78f39599d4c49adb7538d84ea86a0dcf0fd280",
+      "size_bytes": 55
+    },
+    {
+      "path": "results.json",
+      "kind": "correctness_report",
+      "sha256": "3975bcd653b88ed21d76b3c316ccfecae195e1b9069c4a4e7f8906e63f970e4e",
+      "size_bytes": 1099
+    },
+    {
+      "path": "test-suite.json",
+      "kind": "manifest",
+      "sha256": "0958f6353df39b889d957bbc1071e2380f361743bb0a55427231d443697af229",
+      "size_bytes": 2033
+    },
+    {
+      "path": "tests/case.py",
+      "kind": "source_code",
+      "sha256": "cda21be0c76fa6d65b2ce72f6b0e56ec6ce24f0ac55a5ccf9373d3dff8bbe85a",
+      "size_bytes": 5530
+    },
+    {
+      "path": "tests/verify.py",
+      "kind": "source_code",
+      "sha256": "90c9f057f9e9babe1e646100a58c167304615b81c5b0ba288776bd01675436f2",
+      "size_bytes": 2705
+    }
+  ],
+  "manifest_sha256": "867212f9b7e0b441ddcfeeb1d82e4bee9beb23b47aecadea2b6ab8f0298263ca"
+}

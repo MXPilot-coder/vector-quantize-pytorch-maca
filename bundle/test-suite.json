@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "project": "vector-quantize-pytorch",
+  "source": {
+    "repository_url": "https://github.com/lucidrains/vector-quantize-pytorch",
+    "commit": "649c7a79962a217d32d8f9ba85bfa23fbe114036",
+    "license": "MIT"
+  },
+  "archive_sha256": "3d58bb15772b3180fef9e6df20635710d0da05423c05596529ade7c8605ac6ea",
+  "after": {
+    "stock": {
+      "vector_quantize_pytorch/vector_quantize_pytorch.py": "d87e0725d62018bc438fc760593637efd368a56687ccfba00a5cbfdd4efcba7a",
+      "vector_quantize_pytorch/residual_vq.py": "d8d703455876b547cce2dd4609840245b887797a61b3b9cf35383679660f4b0c"
+    },
+    "candidate": {
+      "vector_quantize_pytorch/vector_quantize_pytorch.py": "d617373b939f312f8a6b1602d73d31ab68c43a23a0d9b4a22fc6477a9d610694",
+      "vector_quantize_pytorch/residual_vq.py": "f6f666028ab0bbbc28c70cecb0f9fd1aef3ea3b00c21593bd2edc13936545718"
+    }
+  },
+  "frames": {},
+  "evaluator": "evaluate.py",
+  "result": "results.json",
+  "command": "python3 -IB evaluate.py --run --archive upstream.tar.gz",
+  "entry": "verify.py",
+  "marker": "ACCEPTANCE_CHECKS_OK",
+  "fixtures": [
+    {
+      "type": "seeded_python",
+      "path": "tests/case.py",
+      "sha256": "cda21be0c76fa6d65b2ce72f6b0e56ec6ce24f0ac55a5ccf9373d3dff8bbe85a"
+    }
+  ],
+  "cases": [
+    {
+      "id": "stock",
+      "variant": "stock",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 1,
+      "required": true,
+      "zh": "核对原版阻塞",
+      "en": "Confirm the original baseline failure",
+      "failure_contains": [
+        "ModuleNotFoundError: No module named 'einx'"
+      ],
+      "reject": [],
+      "require_over": false
+    },
+    {
+      "id": "patched",
+      "variant": "candidate",
+      "driver": "paired",
+      "seed": 231219,
+      "expected_rc": 0,
+      "required": true,
+      "zh": "核对设备输出、CPU 参考和退出状态",
+      "en": "Check device output, CPU reference and exit status",
+      "failure_contains": [],
+      "reject": [],
+      "require_over": false
+    }
+  ]
+}
